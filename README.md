@@ -65,3 +65,5 @@ Polish B2B exporters invoicing clients in **Belgium** (Peppol mandatory since Ja
 ## License
 
 CC0 1.0 Universal (documentation & links).
+
+- **Podgląd & Konwerter KSeF FA(2)/FA(3) XML -> JSON / Peppol UBL / PDF/A-3**: [Podgląd Faktury KSeF Online](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml) (`POST /v1/parse/einvoice` & `POST /v1/convert/einvoice`, 100% stateless).
