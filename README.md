@@ -31,17 +31,21 @@ A curated developer guide to **Poland's Mandatory National e-Invoicing System (K
 
 ## Hosted NIP, EU VIES, Peppol 9945 & EN 16931 Validation APIs & MCP
 
-- [EU/FR 2026 B2B Compliance & KSeF NIP Validator (`compliance.bltech.tech`)](https://compliance.bltech.tech/pl/ksef-2026-nip-api) — Stateless, deterministic + live-registry REST API (`OpenAPI 3.1`), Remote MCP server (`https://compliance.bltech.tech/mcp`, 23 read-only tools), and A2A v0.3 agent:
+**Wypróbuj fakturę testową.** Otwórz [podgląd faktur KSeF](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml) i porównaj kwotę brutto oraz saldo z danymi w pliku XML. Konwersja nie wysyła dokumentów do KSeF.
+
+BLTECH operates the API. [Check limits and plans](https://compliance.bltech.tech/pricing). The readiness check can send a VAT number to VIES and a participant identifier to OpenPeppol. A failed lookup leaves the answer open.
+
+- [EU/FR 2026 B2B Compliance & KSeF NIP Validator (`compliance.bltech.tech`)](https://compliance.bltech.tech/pl/ksef-2026-nip-api) — Stateless, deterministic + live-registry REST API (`OpenAPI 3.1`), Remote MCP server (`https://compliance.bltech.tech/mcp`, 27 tools), and A2A.
   - **Polish NIP (`PL` weighted Mod-11) + Live EU VIES Art. 138 + OpenPeppol `9945` Readiness**: [`/pl/ksef-2026-nip-api`](https://compliance.bltech.tech/pl/ksef-2026-nip-api) & [`/vat/pl`](https://compliance.bltech.tech/vat/pl)
-  - **Bulk CSV Counterparty Audit (Stripe / Odoo / HubSpot / Excel auto-column detector, up to 100 NIP/VAT per call)**: [`/tools/batch-validator?mode=readiness`](https://compliance.bltech.tech/tools/batch-validator?mode=readiness)
+  - **Bulk CSV Counterparty Audit (Stripe / Odoo / HubSpot / Excel auto-column detector, check the current batch and live lookup limits before submitting)**: [`/tools/batch-validator?mode=readiness`](https://compliance.bltech.tech/tools/batch-validator?mode=readiness)
   - **Universal EN 16931 E-Invoice Viewer & ERP JSON Parser (Peppol UBL / XRechnung 3.0 / Factur-X CII / Hybrid PDF/A-3)**: [`/tools/einvoice-viewer`](https://compliance.bltech.tech/tools/einvoice-viewer)
   - **Bidirectional Cross-Border E-Invoice Converter (Peppol UBL ↔ XRechnung 3.0 ↔ Factur-X CII ↔ Hybrid PDF/A-3 + EPC SEPA QR)**: [`/tools/ubl-to-facturx`](https://compliance.bltech.tech/tools/ubl-to-facturx)
   - **ISO 20022 SEPA `pain.001` XML Generator & Bank Rejection Pre-Flight Validator**: [`/tools/sepa-validator`](https://compliance.bltech.tech/tools/sepa-validator)
   - **Documentation, Claude Code Plugin, n8n & Postman v2.1 Kit**: [usernamap/eu-b2b-compliance-mcp](https://github.com/usernamap/eu-b2b-compliance-mcp) · [Pricing](https://compliance.bltech.tech/pricing)
 
 ```bash
-# 1-Call Polish NIP + Live EU VIES Art. 138 + OpenPeppol 9945 + KSeF 2026 Readiness Audit
-curl -sS -X POST https://compliance.bltech.tech/v1/readiness/einvoice-2026 \
+# Check readiness using the sample identifier. Inspect the status of each registry.
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/readiness/einvoice-2026 \
   -H "Content-Type: application/json" \
   -d '{"identifier":"PL5260001246"}'
 ```
@@ -66,4 +70,4 @@ Polish B2B exporters invoicing clients in **Belgium** (Peppol mandatory since Ja
 
 CC0 1.0 Universal (documentation & links).
 
-- **Podgląd & Konwerter KSeF FA(2)/FA(3) XML -> JSON / Peppol UBL / PDF/A-3**: [Podgląd Faktury KSeF Online](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml) (`POST /v1/parse/einvoice` & `POST /v1/convert/einvoice`, 100% stateless).
+- **Podgląd & Konwerter KSeF FA(2)/FA(3) XML -> JSON / Peppol UBL / PDF/A-3**: [Podgląd Faktury KSeF Online](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml) (`POST /v1/parse/einvoice` & `POST /v1/convert/einvoice`).
